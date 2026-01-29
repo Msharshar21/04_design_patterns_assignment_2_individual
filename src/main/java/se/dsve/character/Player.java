@@ -1,9 +1,10 @@
 package se.dsve.character;
 
+import se.dsve.combat.Combatant;
 import se.dsve.game.GameEngine;
 import se.dsve.monster.Monster;
 
-public class Player {
+public class Player implements Combatant {
     private String name;
     private int level = 1;
     private int xp = 0;
@@ -21,6 +22,24 @@ public class Player {
 
     public void attack(Monster monster) {
         monster.damageTaken(this.name, weapon.getDamage());
+    }
+
+    @Override
+    public int attack() {
+        return weapon.getDamage();
+    }
+
+    @Override
+    public void takeDamage(int damage) {
+        this.currentHp -= damage;
+        if (this.currentHp <= 0) {
+            this.currentHp = 0;
+        }
+    }
+
+    @Override
+    public int getHp() {
+        return currentHp;
     }
 
     public void damageTaken(int damage) {

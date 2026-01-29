@@ -5,6 +5,10 @@ import se.dsve.character.Player;
 import java.util.Random;
 
 public class Boss extends Monster {
+    private final Random random = new Random();
+    private static final double SPECIAL_ATTACK_CHANCE = 0.3;
+    private static final double SPECIAL_ATTACK_MULTIPLIER = 1.5;
+
     public Boss(String name, int hp, int damage, int goldReward, int xpReward) {
         super(name, hp, damage, goldReward, xpReward);
         if (getRandomValueFromZeroToOneHundred() > 50) {
@@ -12,19 +16,17 @@ public class Boss extends Monster {
         }
     }
 
-    public void specialAttack(Player player) {
-        int value = getRandomValueFromZeroToOneHundred();
-        int dealtDamage = this.getDamage();
-        dealtDamage = getDamageMultiplier(player, dealtDamage);
+    @Override
+    public int attack() {
+        int baseDamage = super.attack();
 
-        if (value < 31) {
-            System.out.println(getName() + " used special attack!");
-            dealtDamage = (int) (dealtDamage * 1.5);
-        } else {
-            System.out.println(getName() + " did not use special attack!");
+        if (random.nextDouble() < SPECIAL_ATTACK_CHANCE) {
+            System.out.println(getName() + " used a special attack move!");
+            return (int) (baseDamage * SPECIAL_ATTACK_MULTIPLIER);
         }
-        player.damageTaken(dealtDamage);
-        System.out.println(player.getName() + " took " + dealtDamage + " damage!");
+
+        System.out.println(getName() + " attacks normally!");
+        return baseDamage;
     }
 
     private void multiplyRewards() {

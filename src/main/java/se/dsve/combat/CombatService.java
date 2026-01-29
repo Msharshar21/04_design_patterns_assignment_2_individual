@@ -1,12 +1,10 @@
 package se.dsve.combat;
 
-import se.dsve.character.Player;
-import se.dsve.monster.Monster;
 
 public class CombatService {
     private static final int ROUND_DELAY_MS = 1000;
 
-    public CombatResult fight(Player player, Monster monster) {
+    public CombatResult fight(Combatant player, Combatant monster) {
         displayStatus(player, monster);
 
         int round = 1;
@@ -18,19 +16,19 @@ public class CombatService {
             pause();
         }
 
-        return player.getCurrentHp() > 0 ? CombatResult.PLAYER_WIN : CombatResult.PLAYER_LOSS;
+        return player.getHp() > 0 ? CombatResult.PLAYER_WIN : CombatResult.PLAYER_LOSS;
     }
 
-    private void executeCombatRound(Player player, Monster monster) {
-        player.attack(monster);
+    private void executeCombatRound(Combatant player, Combatant monster) {
+        player.attack();
         if (monster.getHp() <= 0) {
-            monster.attack(player);
+            monster.attack();
         }
     }
 
-    private void displayStatus(Player player, Monster monster) {
+    private void displayStatus(Combatant player, Combatant monster) {
          System.out.println("Monster: " + monster.getName() + " HP: " + monster.getHp() +
-                " vs " + player.getName() + " HP " + player.getCurrentHp());
+                " vs " + player.getName() + " HP " + player.getHp());
     }
 
     private void pause() {
@@ -41,7 +39,7 @@ public class CombatService {
         }
     }
 
-    private boolean anyoneIsAlive(Player player, Monster monster) {
-        return player.getCurrentHp() > 0 && monster.getHp() > 0;
+    private boolean anyoneIsAlive(Combatant player, Combatant monster) {
+        return player.getHp() > 0 && monster.getHp() > 0;
     }
 }

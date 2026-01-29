@@ -1,8 +1,9 @@
 package se.dsve.monster;
 
 import se.dsve.character.Player;
+import se.dsve.combat.Combatant;
 
-public class Monster {
+public class Monster implements Combatant {
     private String name;
     private int hp;
     private int damage;
@@ -48,6 +49,19 @@ public class Monster {
             this.hp = 0;
         }
     }
+
+    @Override
+    public void takeDamage(int damage) {
+        this.hp -= damage;
+        if (this.hp <= 0) {
+            this.hp = 0;
+        }
+    }
+
+    @Override
+    public int attack() {
+        return this.damage;
+    };
 
     public String getName() {
         return name;
