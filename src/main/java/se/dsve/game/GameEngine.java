@@ -1,6 +1,8 @@
 package se.dsve.game;
 
 import se.dsve.character.Player;
+import se.dsve.combat.CombatResult;
+import se.dsve.combat.CombatService;
 import se.dsve.monster.Boss;
 import se.dsve.monster.Monster;
 import se.dsve.utils.InputHandler;
@@ -12,6 +14,10 @@ public class GameEngine {
     private int levelXp = 50;
     private int weaponDamage = 10;
     private boolean isGameStarted = false;
+    private final CombatService combatService = new CombatService();
+    private static final double MONSTER_ENCOUNTER_CHANSE = 0.9;
+    private static final double BOSS_ENCOUNTER_CHANSE = 0.1;
+    private static final double LOOT_CHANCE = 0.1;
 
 
     public void setDifficulty(int startHP, int levelXp, int weaponDamage) {
@@ -109,100 +115,22 @@ public class GameEngine {
 
     private boolean meetMonster() {
         /* 90% chance of meeting a monster */
-        Random rnd = new Random();
-        int number = rnd.nextInt(101);
-        return number > 10;
-    }
-
-    private void fight(Player player) {
-        // 10% chance of meeting a Boss
-        if (meetBoss()) {
-            fightBoss(player);
-        } else {
-            fightMonster(player);
-        }
+        return new Random().nextDouble() < MONSTER_ENCOUNTER_CHANSE;
     }
 
     private boolean meetBoss() {
         /* 10% chance of meeting a Boss */
-        return !meetMonster();
+        return new Random().nextDouble() < BOSS_ENCOUNTER_CHANSE;
     }
 
-    private void fightBoss(Player player) {
-        System.out.println("A boss appears!");
-        Boss boss = createBoss();
-        System.out.println(
-                "Boss: " + boss.getName() + " HP: " + boss.getHp() + " vs "
-                        + player.getName() + " HP: " + player.getCurrentHp()
-        );
-        int round = 1;
-        while (player.getCurrentHp() > 0 && boss.getHp() > 0) {
-            System.out.println("Round " + round++);
-            player.attack(boss);
-            int monsterHealth = boss.getHp();
-            if (monsterHealth <= 0) {
-                monsterHealth = 0;
-            }
-            System.out.println(
-                    "Boss: " + boss.getName() + " HP: " + boss.getHp() + " vs "
-                            + player.getName() + " HP: " + player.getCurrentHp()
-            );
+    private void fight(Player player) {
+        Monster enemy = meetBoss() ? createBoss() : createMonster();
+        System.out.println("A " + (enemy instanceof Boss ? "Boss" : "Monster") + " appeares!");
 
-            if (monsterHealth > 0) {
-                boss.specialAttack(player);
-            }
-            // delay 1000ms
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                // Hantera eventuellt avbrott här
-                e.printStackTrace();
-            }
-            // Loop until either player or monster is dead
-        }
+        CombatResult result = combatService.fight(player, enemy);
 
-        if (player.getCurrentHp() > 0) {
-            victoryEarnings(player, boss.getXpReward(), boss.getGoldReward());
-        } else {
-            System.out.println("You lost the fight and died!");
-        }
-    }
-
-    private void fightMonster(Player player) {
-        System.out.println("A monster appears!");
-        Monster monster = createMonster();
-        System.out.println(
-                "Monster: " + monster.getName() + " HP: " + monster.getHp() + " vs "
-                        + player.getName() + " HP: " + player.getCurrentHp()
-        );
-        int round = 1;
-        while (player.getCurrentHp() > 0 && monster.getHp() > 0) {
-            System.out.println("Round " + round++);
-            player.attack(monster);
-            int monsterHealth = monster.getHp();
-            if (monsterHealth <= 0) {
-                monsterHealth = 0;
-            }
-            System.out.println(
-                    "Monster: " + monster.getName() + " HP: " + monster.getHp() + " vs "
-                            + player.getName() + " HP: " + player.getCurrentHp()
-            );
-
-            if (monsterHealth > 0) {
-                monster.attack(player);
-            }
-            // delay 1000ms
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                // Hantera eventuellt avbrott här
-                e.printStackTrace();
-            }
-            // Loop until either player or monster is dead
-        }
-
-        if (player.getCurrentHp() > 0) {
-            victoryEarnings(player, monster.getXpReward(), monster.getGoldReward());
+        if (result == CombatResult.PLAYER_WIN) {
+            victoryEarnings(player, enemy.getXpReward(), enemy.getGoldReward());
         } else {
             System.out.println("You lost the fight and died!");
         }
