@@ -2,7 +2,7 @@ package se.dsve;
 
 import org.junit.jupiter.api.Test;
 
-import static io.smallrye.common.constraint.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MainTest {
     @Test
