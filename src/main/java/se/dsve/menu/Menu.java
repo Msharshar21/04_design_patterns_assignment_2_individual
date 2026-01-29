@@ -2,6 +2,7 @@ package se.dsve.menu;
 
 import se.dsve.character.Player;
 import se.dsve.character.Weapon;
+import se.dsve.game.Difficulty;
 import se.dsve.game.GameEngine;
 import se.dsve.shop.Shop;
 import se.dsve.utils.InputHandler;
@@ -101,26 +102,21 @@ public class Menu {
         System.out.println("[2] - Medium");
         System.out.println("[3] - Hard");
         int choice = InputHandler.getInt(1, 3);
-        switch (choice) {
-            case 1 -> {
-                gameEngine.setDifficulty(gameEngine.getStartHP(), gameEngine.getLevelXp(), gameEngine.getWeaponDamage());
-                player.setTotalHp(gameEngine.getStartHP());
-                player.setCurrentHp(gameEngine.getStartHP());
-                player.getWeapon().setDamage(gameEngine.getWeaponDamage());
+        Difficulty difficulty = switch (choice) {
+            case 1 -> Difficulty.EASY;
+            case 2 -> Difficulty.MEDIUM;
+            case 3 -> Difficulty.HARD;
+            default -> {
+                System.out.println("Wrong input!");
+                yield null;
             }
-            case 2 -> {
-                gameEngine.setDifficulty(50, 25, 5);
-                player.setTotalHp(50);
-                player.setCurrentHp(50);
-                player.getWeapon().setDamage(5);
-            }
-            case 3 -> {
-                gameEngine.setDifficulty(25, 10, 2);
-                player.setTotalHp(25);
-                player.setCurrentHp(25);
-                player.getWeapon().setDamage(2);
-            }
-            default -> System.out.println("Wrong input!");
+        };
+
+        if (difficulty != null) {
+            gameEngine.setDifficulty(difficulty);
+            player.setTotalHp(difficulty.getStartHp());
+            player.setCurrentHp(difficulty.getStartHp());
+            player.getWeapon().setDamage(difficulty.getWeaponDamage());
         }
     }
 

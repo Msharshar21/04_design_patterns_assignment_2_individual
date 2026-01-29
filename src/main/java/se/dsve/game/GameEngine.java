@@ -24,13 +24,13 @@ public class GameEngine {
     private static final double BOSS_ENCOUNTER_CHANSE = 0.1;
     private static final double LOOT_CHANCE = 0.1;
 
-    public void setDifficulty(int startHP, int levelXp, int weaponDamage) {
+    public void setDifficulty(Difficulty difficulty) {
         if (isGameStarted) {
             System.out.println("Cannot change difficulty while game is running!");
         } else {
-            this.startHP = startHP;
-            this.levelXp = levelXp;
-            this.weaponDamage = weaponDamage;
+            this.startHP = difficulty.getStartHp();
+            this.levelXp = difficulty.getLevelXp();
+            this.weaponDamage = difficulty.getWeaponDamage();
         }
     }
 
