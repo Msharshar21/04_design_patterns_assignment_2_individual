@@ -24,9 +24,9 @@ public class CombatService {
     }
 
     private void executeCombatRound(Combatant player, Combatant monster) {
-        player.attack();
+        monster.takeDamage(player.attack());
         if (monster.getHp() <= 0) {
-            monster.attack();
+            player.takeDamage(monster.attack());
         }
     }
 
