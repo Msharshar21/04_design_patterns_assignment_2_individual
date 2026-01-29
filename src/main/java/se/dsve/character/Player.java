@@ -1,10 +1,7 @@
 package se.dsve.character;
 
 import se.dsve.game.GameEngine;
-import se.dsve.monster.Boss;
 import se.dsve.monster.Monster;
-
-import java.util.HashMap;
 
 public class Player {
     private String name;
@@ -14,7 +11,6 @@ public class Player {
     private int totalHp;
     private int goldAmount = 0;
     private Weapon weapon;
-    HashMap<String, Integer> monsterEncounters = new HashMap<String, Integer>();
 
     public Player(String name, int startHP, Weapon weapon) {
         this.name = name;
@@ -27,18 +23,12 @@ public class Player {
         monster.damageTaken(this.name, weapon.getDamage());
     }
 
-    public void attackBoss(Boss boss) {
-        // TODO: verifiera att det funkar korrekt
-//        boss.specialAttack(this);
-        boss.specialDefence(this);
-    }
-
     public void damageTaken(int damage) {
         this.currentHp -= damage;
     }
 
     public void levelUp(GameEngine gameEngine) {
-        while (xp >= gameEngine.getLevelXp()){
+        while (xp >= gameEngine.getLevelXp()) {
             level++;
             xp = xp - gameEngine.getLevelXp();
             totalHp += 10;
@@ -77,10 +67,6 @@ public class Player {
 
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public int getLevel() {
@@ -125,14 +111,6 @@ public class Player {
 
     public void setGoldAmount(int goldAmount) {
         this.goldAmount = goldAmount;
-    }
-
-    public HashMap<String, Integer> getMonsterEncounters() {
-        return monsterEncounters;
-    }
-
-    public void setMonsterEncounters(HashMap<String, Integer> monsterEncounters) {
-        this.monsterEncounters = monsterEncounters;
     }
 
     public void setTotalHp(int totalHp) {
