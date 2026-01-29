@@ -75,8 +75,7 @@ public class GameEngine {
         return weaponDamage;
     }
 
-    // TODO: Behövs player?
-    public void increaseLevelXp(Player player) {
+    public void increaseLevelXp() {
         this.levelXp = this.levelXp + 10;
     }
 

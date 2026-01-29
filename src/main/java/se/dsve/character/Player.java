@@ -35,7 +35,7 @@ public class Player {
             currentHp = totalHp;
             weapon.upgradeWeaponOnLevelUp();
             System.out.println("You leveled up");
-            gameEngine.increaseLevelXp(this);
+            gameEngine.increaseLevelXp();
         }
     }
 
