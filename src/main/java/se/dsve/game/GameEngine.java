@@ -1,5 +1,7 @@
 package se.dsve.game;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import se.dsve.character.Player;
 import se.dsve.combat.CombatResult;
 import se.dsve.combat.CombatService;
@@ -11,6 +13,7 @@ import se.dsve.utils.InputHandler;
 import java.util.Random;
 
 public class GameEngine {
+    private static final Logger logger = LoggerFactory.getLogger(GameEngine.class);
     private int startHP = 100;
     private int levelXp = 50;
     private int weaponDamage = 10;
@@ -20,7 +23,6 @@ public class GameEngine {
     private static final double MONSTER_ENCOUNTER_CHANSE = 0.9;
     private static final double BOSS_ENCOUNTER_CHANSE = 0.1;
     private static final double LOOT_CHANCE = 0.1;
-
 
     public void setDifficulty(int startHP, int levelXp, int weaponDamage) {
         if (isGameStarted) {
@@ -34,6 +36,7 @@ public class GameEngine {
 
     public void startGame() {
         isGameStarted = true;
+        logger.info("Game started!");
     }
 
     public void endGame() {
@@ -127,7 +130,7 @@ public class GameEngine {
 
     private void fight(Player player) {
         Monster enemy = meetBoss() ? createBoss() : createMonster();
-        System.out.println("A " + (enemy instanceof Boss ? "Boss" : "Monster") + " appeares!");
+        logger.info("A " + (enemy instanceof Boss ? "Boss" : "Monster") + " appeares!");
 
         CombatResult result = combatService.fight(player, enemy);
 

@@ -1,7 +1,11 @@
 package se.dsve.combat;
 
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class CombatService {
+    private static final Logger logger = LoggerFactory.getLogger(CombatService.class);
     private static final int ROUND_DELAY_MS = 1000;
 
     public CombatResult fight(Combatant player, Combatant monster) {
@@ -35,6 +39,7 @@ public class CombatService {
         try {
             Thread.sleep(ROUND_DELAY_MS);
         } catch (InterruptedException e) {
+            logger.error("Combat round interrupted!", e);
             Thread.currentThread().interrupt();
         }
     }

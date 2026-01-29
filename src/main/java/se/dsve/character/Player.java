@@ -1,8 +1,11 @@
 package se.dsve.character;
 
+import se.dsve.combat.CombatService;
 import se.dsve.combat.Combatant;
 import se.dsve.game.GameEngine;
 import se.dsve.monster.Monster;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Player implements Combatant {
     private String name;
@@ -12,6 +15,8 @@ public class Player implements Combatant {
     private int totalHp;
     private int goldAmount = 0;
     private Weapon weapon;
+
+    private static final Logger logger = LoggerFactory.getLogger(Player.class);
 
     public Player(String name, int startHP, Weapon weapon) {
         this.name = name;
@@ -54,6 +59,7 @@ public class Player implements Combatant {
             currentHp = totalHp;
             weapon.upgradeWeaponOnLevelUp();
             System.out.println("You leveled up");
+            logger.info("Player {} leveled up to level {}", name, level);
             gameEngine.increaseLevelXp();
         }
     }
