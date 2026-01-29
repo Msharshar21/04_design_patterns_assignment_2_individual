@@ -17,6 +17,7 @@ public class Player implements Combatant {
     private Weapon weapon;
 
     private static final Logger logger = LoggerFactory.getLogger(Player.class);
+    private static final int LEVEL_HP_INCREASE = 10;
 
     public Player(String name, int startHP, Weapon weapon) {
         this.name = name;
@@ -55,7 +56,7 @@ public class Player implements Combatant {
         while (xp >= gameEngine.getLevelXp()) {
             level++;
             xp = xp - gameEngine.getLevelXp();
-            totalHp += 10;
+            totalHp += LEVEL_HP_INCREASE;
             currentHp = totalHp;
             weapon.upgradeWeaponOnLevelUp();
             System.out.println("You leveled up");

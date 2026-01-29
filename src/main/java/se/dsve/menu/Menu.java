@@ -9,10 +9,11 @@ import se.dsve.utils.InputHandler;
 
 public class Menu {
     private final int MAX_LEVEL = 10;
+    private int EXIT_CHOICE = 9;
 
     public void start(Player player, GameEngine gameEngine) {
         int choice = 0;
-        while (choice != 9) {
+        while (choice != EXIT_CHOICE) {
             mainChoices();
             choice = InputHandler.getInt(0, 10);
             choiceHandler(choice, player, gameEngine);

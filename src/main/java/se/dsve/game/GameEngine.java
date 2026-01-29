@@ -23,6 +23,9 @@ public class GameEngine {
     private static final double MONSTER_ENCOUNTER_CHANSE = 0.9;
     private static final double BOSS_ENCOUNTER_CHANSE = 0.1;
     private static final double LOOT_CHANCE = 0.1;
+    private static final int LEVEL_HP_INCREASE = 10;
+    private static final int MIN_TREASURE_GOLD = 20;
+    private static final int MAX_TREASURE_GOLD = 100;
 
     public void setDifficulty(Difficulty difficulty) {
         if (isGameStarted) {
@@ -143,7 +146,7 @@ public class GameEngine {
     }
 
     private int getRandomValurFromTwentyToOneHundred() {
-        return new Random().nextInt(81) + 20;
+        return new Random().nextInt(MAX_TREASURE_GOLD - MIN_TREASURE_GOLD + 1) + MIN_TREASURE_GOLD;
     }
 
     private Monster createMonster() {
