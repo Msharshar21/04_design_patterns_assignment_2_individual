@@ -7,7 +7,7 @@ public class CombatService {
     private static final int ROUND_DELAY_MS = 1000;
 
     public CombatResult fight(Player player, Monster monster) {
-        System.out.println(displayStatus(player, monster));
+        displayStatus(player, monster);
 
         int round = 1;
 
@@ -28,9 +28,9 @@ public class CombatService {
         }
     }
 
-    private String displayStatus(Player player, Monster monster) {
-        return "Monster: " + monster.getName() + " HP: " + monster.getHp() +
-                " vs " + player.getName() + " HP " + player.getCurrentHp();
+    private void displayStatus(Player player, Monster monster) {
+         System.out.println("Monster: " + monster.getName() + " HP: " + monster.getHp() +
+                " vs " + player.getName() + " HP " + player.getCurrentHp());
     }
 
     private void pause() {
