@@ -3,6 +3,7 @@ package se.dsve.game;
 import se.dsve.character.Player;
 import se.dsve.combat.CombatResult;
 import se.dsve.combat.CombatService;
+import se.dsve.factory.MonsterFactory;
 import se.dsve.monster.Boss;
 import se.dsve.monster.Monster;
 import se.dsve.utils.InputHandler;
@@ -15,6 +16,7 @@ public class GameEngine {
     private int weaponDamage = 10;
     private boolean isGameStarted = false;
     private final CombatService combatService = new CombatService();
+    private final MonsterFactory monsterFactory = new MonsterFactory();
     private static final double MONSTER_ENCOUNTER_CHANSE = 0.9;
     private static final double BOSS_ENCOUNTER_CHANSE = 0.1;
     private static final double LOOT_CHANCE = 0.1;
@@ -157,30 +159,10 @@ public class GameEngine {
     }
 
     private Monster createMonster() {
-        // Create 5 monsters and return one of them
-        Monster[] monsters = new Monster[5];
-        monsters[0] = new Monster("Goblin", 20, 5, 20, 20);
-        monsters[1] = new Monster("Orc", 25, 8, 30, 30);
-        monsters[2] = new Monster("Troll", 35, 11, 40, 40);
-        monsters[3] = new Monster("Baby Giant", 40, 14, 50, 50);
-        monsters[4] = new Monster("Baby Dragon", 45, 17, 60, 60);
-
-        int randomIndex = getRandomIndex(monsters);
-        return monsters[randomIndex];
+        return monsterFactory.createMonster();
     }
 
     private Boss createBoss() {
-        // Create 3 Bosses and return one of them
-        Boss[] bosses = new Boss[3];
-        bosses[0] = new Boss("Giant Dragon", 50, 20, 60, 70);
-        bosses[1] = new Boss("Giant Troll", 60, 25, 70, 80);
-        bosses[2] = new Boss("Giant Giant", 70, 30, 80, 90);
-
-        int randomIndex = getRandomIndex(bosses);
-        return bosses[randomIndex];
-    }
-
-    private int getRandomIndex(Monster[] monsters) {
-        return new Random().nextInt(monsters.length);
+        return monsterFactory.createBoss();
     }
 }
