@@ -53,10 +53,10 @@ public class GameEngine {
             System.out.println("[0] - Return to main menu");
             int choice = InputHandler.getInt(0, 4);
             switch (choice) {
-                case 1 -> forrest(player);
-                case 2 -> cave(player);
-                case 3 -> castle(player);
-                case 4 -> hell(player);
+                case 1 -> visitLocation(player, Location.FORREST);
+                case 2 -> visitLocation(player, Location.CAVE);
+                case 3 -> visitLocation(player, Location.CASTLE);
+                case 4 -> visitLocation(player, Location.HELL);
                 case 0 -> {
                     endGame();
                     System.out.println("Exiting menu");
@@ -74,6 +74,11 @@ public class GameEngine {
         }
     }
 
+    public void visitLocation(Player player, Location location) {
+        System.out.println(location.getDescription());
+        startAdventure(player);
+    }
+
     public int getStartHP() {
         return startHP;
     }
@@ -88,26 +93,6 @@ public class GameEngine {
 
     public void increaseLevelXp() {
         this.levelXp = this.levelXp + 10;
-    }
-
-    public void forrest(Player player) {
-        System.out.println("You are in a forrest. It's dark and scary. You hear a sound from the bushes.");
-        startAdventure(player);
-    }
-
-    public void cave(Player player) {
-        System.out.println("You enter a cave. You hear a sound from the darkness.");
-        startAdventure(player);
-    }
-
-    public void castle(Player player) {
-        System.out.println("You are in front of a castle. You hear a sound from the other side of the gate.");
-        startAdventure(player);
-    }
-
-    public void hell(Player player) {
-        System.out.println("You are in hell. It's burning everywhere and smells like death.  You hear a sound from the darkness.");
-        startAdventure(player);
     }
 
     private void startAdventure(Player player) {
