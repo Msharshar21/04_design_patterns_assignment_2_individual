@@ -942,3 +942,11 @@ smart-chats
 
 .vscode/
 .lh/
+target/classes/logback.xml
+target/maven-archiver/pom.properties
+target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst
+target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst
+target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst
+target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst
+target/surefire-reports/se.dsve.MainTest.txt
+target/surefire-reports/TEST-se.dsve.MainTest.xml

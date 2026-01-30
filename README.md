@@ -21,11 +21,11 @@ vara uppfyllda.
 
 ## Betyg
 
-Sträcker sig från IG till G.
+Sträcker sig från IG till VG.
 
 ## Sista inlämningstid
 
-Lämna in uppgiften senast den `2026-01-30` kl. `08:00:00`.
+Lämna in uppgiften senast den `2026-02-09` kl. `08:00:00`.
 
 - Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
 - Om ni inte lämnar in något alls får ni IG på er inlämning.

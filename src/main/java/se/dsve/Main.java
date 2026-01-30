@@ -1,5 +1,7 @@
 package se.dsve;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import se.dsve.character.Player;
 import se.dsve.character.Weapon;
 import se.dsve.game.GameEngine;
@@ -7,6 +9,7 @@ import se.dsve.menu.Menu;
 import se.dsve.utils.InputHandler;
 
 public class Main {
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
     public static void main(String[] args) {
         System.out.println("Welcome to Adventure Awaits");
         GameEngine gameEngine = new GameEngine();
@@ -22,6 +25,11 @@ public class Main {
         // Starta spelet
         Menu menu = new Menu();
         menu.start(player, gameEngine);
+
+        logger.debug("Debug");
+        logger.info("Info");
+        logger.warn("Warn");
+        logger.error("Error");
     }
 
     private static Weapon createNewWeapon (int weaponDamage){
