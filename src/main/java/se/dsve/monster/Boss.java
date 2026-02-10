@@ -1,6 +1,5 @@
 package se.dsve.monster;
 
-import se.dsve.character.Player;
 
 import java.util.Random;
 

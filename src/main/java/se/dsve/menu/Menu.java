@@ -1,7 +1,7 @@
 package se.dsve.menu;
 
 import se.dsve.character.Player;
-import se.dsve.character.Weapon;
+import se.dsve.character.BaseWeapon;
 import se.dsve.game.Difficulty;
 import se.dsve.game.GameEngine;
 import se.dsve.shop.Shop;
@@ -11,6 +11,8 @@ public class Menu {
     private final int MAX_LEVEL = 10;
     private int EXIT_CHOICE = 9;
 
+    private final Shop shop = new Shop();
+
     public void start(Player player, GameEngine gameEngine) {
         int choice = 0;
         while (choice != EXIT_CHOICE) {
@@ -18,10 +20,10 @@ public class Menu {
             choice = InputHandler.getInt(0, 10);
             choiceHandler(choice, player, gameEngine);
 
-            if (isDead(player)){
+            if (isDead(player)) {
                 System.out.println("Do you want to play again? [y/n]");
                 String playAgain = InputHandler.getString();
-                if (playAgain.equalsIgnoreCase("y")){
+                if (playAgain.equalsIgnoreCase("y")) {
                     resetPlayerStats(player, gameEngine);
                     System.out.println("Your back in the game!");
                     choice = 0;
@@ -31,11 +33,11 @@ public class Menu {
                 }
             }
 
-            if (player.getLevel() >= MAX_LEVEL){
+            if (player.getLevel() >= MAX_LEVEL) {
                 System.out.println("Congratulations! You have reached level 10 and have won the game!");
                 System.out.println("Do you want to play again? [y/n]");
                 String playAgain = InputHandler.getString();
-                if (playAgain.equalsIgnoreCase("y")){
+                if (playAgain.equalsIgnoreCase("y")) {
                     resetPlayerStats(player, gameEngine);
                     System.out.println("Your back in the game!");
                     choice = 0;
@@ -72,7 +74,7 @@ public class Menu {
                 break;
             case 3:
                 System.out.println("Go to the Shop");
-                Shop.menu(player);
+                shop.menu(player);
                 break;
             case 8:
                 System.out.println("Change difficulty");
@@ -128,6 +130,6 @@ public class Menu {
         player.setCurrentHp(gameEngine.getStartHP());
         player.setGoldAmount(0);
         String weaponName = player.getWeapon().getName();
-        player.setWeapon(new Weapon(weaponName, gameEngine.getWeaponDamage()));
+        player.setWeapon(new BaseWeapon(weaponName, gameEngine.getWeaponDamage()));
     }
 }

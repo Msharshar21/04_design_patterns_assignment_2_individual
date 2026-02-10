@@ -1,6 +1,5 @@
 package se.dsve.monster;
 
-import se.dsve.character.Player;
 import se.dsve.combat.Combatant;
 
 public class Monster implements Combatant {
@@ -20,34 +19,6 @@ public class Monster implements Combatant {
         this.damage = damage;
         this.goldReward = goldReward;
         this.xpReward = xpReward;
-    }
-
-    public void attack(Player player) {
-        System.out.println("The " + name + " attacked  " + player.getName());
-        int dealtDamage = this.damage;
-        dealtDamage = getDamageMultiplier(player, dealtDamage);
-        player.damageTaken(dealtDamage);
-        System.out.println(player.getName() + " took " + dealtDamage + " damage!");
-    }
-
-    protected int getDamageMultiplier(Player player, int dealtDamage) {
-        if (player.getLevel() > 1) {
-            int levelMultiplier = Math.round(player.getLevel() * 0.1f);
-            dealtDamage = dealtDamage + levelMultiplier;
-        }
-        return dealtDamage;
-    }
-
-    public void damageTaken(String playerName, int damage) {
-        if (this.hp < 0) {
-            return;
-        }
-        System.out.println(playerName + " attacked the " + name + "!");
-        this.hp -= damage;
-        System.out.println("The " + name + " took " + damage + " damage!");
-        if (this.hp <= 0) {
-            this.hp = 0;
-        }
     }
 
     @Override

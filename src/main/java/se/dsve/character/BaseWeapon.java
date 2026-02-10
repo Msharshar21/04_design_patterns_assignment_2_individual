@@ -1,30 +1,35 @@
 package se.dsve.character;
 
-public class Weapon {
+public class BaseWeapon implements WeaponComponent {
     private String name;
     private int damage;
 
-    public Weapon(String name, int damage) {
+    public BaseWeapon(String name, int damage) {
         this.name = name;
         this.damage = damage;
     }
 
+    @Override
     public String getName() {
         return name;
     }
 
+    @Override
     public int getDamage() {
         return damage;
     }
 
-    public void upgradeWeaponInShop() {
+    @Override
+    public void upgradeInShop() {
         this.damage += Math.round(this.damage * 0.1f);
     }
 
-    public void upgradeWeaponOnLevelUp() {
+    @Override
+    public void upgradeOnLevelUp() {
         this.damage += 5;
     }
 
+    @Override
     public void setDamage(int damage) {
         this.damage = damage;
     }

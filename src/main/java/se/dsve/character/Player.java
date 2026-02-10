@@ -1,9 +1,8 @@
 package se.dsve.character;
 
-import se.dsve.combat.CombatService;
 import se.dsve.combat.Combatant;
 import se.dsve.game.GameEngine;
-import se.dsve.monster.Monster;
+import se.dsve.game.GameEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,20 +13,17 @@ public class Player implements Combatant {
     private int currentHp;
     private int totalHp;
     private int goldAmount = 0;
-    private Weapon weapon;
+    private int armor = 0;
+    private WeaponComponent weapon;
 
     private static final Logger logger = LoggerFactory.getLogger(Player.class);
     private static final int LEVEL_HP_INCREASE = 10;
 
-    public Player(String name, int startHP, Weapon weapon) {
+    public Player(String name, int startHP, WeaponComponent weapon) {
         this.name = name;
         this.currentHp = startHP;
         this.totalHp = startHP;
         this.weapon = weapon;
-    }
-
-    public void attack(Monster monster) {
-        monster.damageTaken(this.name, weapon.getDamage());
     }
 
     @Override
@@ -37,7 +33,8 @@ public class Player implements Combatant {
 
     @Override
     public void takeDamage(int damage) {
-        this.currentHp -= damage;
+        int finalDamage = Math.max(0, damage - armor);
+        this.currentHp -= finalDamage;
         if (this.currentHp <= 0) {
             this.currentHp = 0;
         }
@@ -48,19 +45,16 @@ public class Player implements Combatant {
         return currentHp;
     }
 
-    public void damageTaken(int damage) {
-        this.currentHp -= damage;
-    }
-
     public void levelUp(GameEngine gameEngine) {
         while (xp >= gameEngine.getLevelXp()) {
             level++;
             xp = xp - gameEngine.getLevelXp();
             totalHp += LEVEL_HP_INCREASE;
             currentHp = totalHp;
-            weapon.upgradeWeaponOnLevelUp();
+            weapon.upgradeOnLevelUp();
             System.out.println("You leveled up");
             logger.info("Player {} leveled up to level {}", name, level);
+            gameEngine.notifyListeners(GameEvent.LEVEL_UP, level);
             gameEngine.increaseLevelXp();
         }
     }
@@ -71,7 +65,7 @@ public class Player implements Combatant {
 
     public void upgradeWeaponInShop(int cost) {
         buyItem(cost);
-        weapon.upgradeWeaponInShop();
+        weapon.upgradeInShop();
     }
 
     public void restoreHpInShop(int cost) {
@@ -123,11 +117,11 @@ public class Player implements Combatant {
         this.currentHp = currentHp;
     }
 
-    public Weapon getWeapon() {
+    public WeaponComponent getWeapon() {
         return weapon;
     }
 
-    public void setWeapon(Weapon weapon) {
+    public void setWeapon(WeaponComponent weapon) {
         this.weapon = weapon;
     }
 
@@ -141,5 +135,13 @@ public class Player implements Combatant {
 
     public void setTotalHp(int totalHp) {
         this.totalHp = totalHp;
+    }
+
+    public int getArmor() {
+        return armor;
+    }
+
+    public void setArmor(int armor) {
+        this.armor = armor;
     }
 }

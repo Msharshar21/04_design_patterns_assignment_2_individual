@@ -1,6 +1,5 @@
 package se.dsve.combat;
 
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,13 +24,13 @@ public class CombatService {
 
     private void executeCombatRound(Combatant player, Combatant monster) {
         monster.takeDamage(player.attack());
-        if (monster.getHp() <= 0) {
+        if (monster.getHp() > 0) {
             player.takeDamage(monster.attack());
         }
     }
 
     private void displayStatus(Combatant player, Combatant monster) {
-         System.out.println("Monster: " + monster.getName() + " HP: " + monster.getHp() +
+        System.out.println("Monster: " + monster.getName() + " HP: " + monster.getHp() +
                 " vs " + player.getName() + " HP " + player.getHp());
     }
 

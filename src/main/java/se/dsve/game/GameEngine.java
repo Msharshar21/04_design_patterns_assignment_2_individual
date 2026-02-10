@@ -10,6 +10,8 @@ import se.dsve.monster.Boss;
 import se.dsve.monster.Monster;
 import se.dsve.utils.InputHandler;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class GameEngine {
@@ -22,10 +24,19 @@ public class GameEngine {
     private final MonsterFactory monsterFactory = new MonsterFactory();
     private static final double MONSTER_ENCOUNTER_CHANSE = 0.9;
     private static final double BOSS_ENCOUNTER_CHANSE = 0.1;
-    private static final double LOOT_CHANCE = 0.1;
-    private static final int LEVEL_HP_INCREASE = 10;
+    private final List<GameEventListener> listeners = new ArrayList<>();
     private static final int MIN_TREASURE_GOLD = 20;
     private static final int MAX_TREASURE_GOLD = 100;
+
+    public void addListener(GameEventListener listener) {
+        listeners.add(listener);
+    }
+
+    public void notifyListeners(GameEvent event, Object data) {
+        for (GameEventListener listener : listeners) {
+            listener.onEvent(event, data);
+        }
+    }
 
     public void setDifficulty(Difficulty difficulty) {
         if (isGameStarted) {
@@ -40,10 +51,12 @@ public class GameEngine {
     public void startGame() {
         isGameStarted = true;
         logger.info("Game started!");
+        notifyListeners(GameEvent.GAME_START, null);
     }
 
     public void endGame() {
         isGameStarted = false;
+        notifyListeners(GameEvent.GAME_END, null);
     }
 
     public void gameLoop(Player player) {
@@ -70,7 +83,7 @@ public class GameEngine {
                 endGame();
                 System.out.println("You have reached level 10! You win!");
             }
-            if (player.getCurrentHp() <=0) {
+            if (player.getCurrentHp() <= 0) {
                 endGame();
                 System.out.println("You have died! You lose!");
             }
@@ -123,26 +136,26 @@ public class GameEngine {
         CombatResult result = combatService.fight(player, enemy);
 
         if (result == CombatResult.PLAYER_WIN) {
-            victoryEarnings(player, enemy.getXpReward(), enemy.getGoldReward());
+            victoryEarnings(player, enemy);
         } else {
-            System.out.println("You lost the fight and died!");
+            notifyListeners(GameEvent.COMBAT_LOSS, enemy);
+            notifyListeners(GameEvent.PLAYER_DEATH, player);
         }
     }
 
-    private void victoryEarnings(Player player, int xpReward, int goldReward) {
-        System.out.println("You won the fight!");
-        player.increaseXP(xpReward);
+    private void victoryEarnings(Player player, Monster enemy) {
+        notifyListeners(GameEvent.COMBAT_WIN, enemy);
+        player.increaseXP(enemy.getXpReward());
         player.levelUp(this);
-        player.addGold(goldReward);
-        System.out.println("You have " + player.getCurrentHp() + " HP left and earned " + goldReward + " gold!");
-        System.out.println("You have " + player.getXp() + " XP and are at level " + player.getLevel() + "!");
+        player.addGold(enemy.getGoldReward());
+        notifyListeners(GameEvent.GOLD_EARNED, enemy.getGoldReward());
     }
 
     private void findTreasureWithoutMonster(Player player) {
-        System.out.println("You found a treasure chest!");
+        notifyListeners(GameEvent.TREASURE_FOUND, null);
         int goldAmount = getRandomValurFromTwentyToOneHundred();
-        System.out.println("You found " + goldAmount + " gold!");
         player.addGold(goldAmount);
+        notifyListeners(GameEvent.GOLD_EARNED, goldAmount);
     }
 
     private int getRandomValurFromTwentyToOneHundred() {
